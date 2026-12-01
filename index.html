@@ -15,7 +15,6 @@
     <!-- Top Minimal Navigation Bar with Language Switcher -->
     <nav class="top-navbar home-navbar-minimal">
       <div style="width: 80px"></div>
-      <!-- Spacer to keep logo centered -->
       <div class="nav-logo">
         <i class="ph ph-recycle"></i>
         <div>
@@ -38,61 +37,93 @@
       </button>
     </nav>
 
-    <main class="home-main">
-
-      <!-- ================= STANDALONE 3R HERO BANNER ================= -->
-      <section class="home-featured-banner">
-        <img src="PIC/3R.png" alt="3R: Reduce, Reuse, Recycle Overview" class="featured-banner-img" />
-      </section>
-
-      <!-- Dual Vertical Hero Banners (Side-by-Side) -->
-      <section class="dual-hero-grid">
-        <!-- Left Banner: Welcome -->
-        <div class="hero-card hero-welcome-card">
-          <div class="hero-card-content">
-            <div class="hero-icon-bubble">
-              <i class="ph ph-recycle"></i>
-            </div>
-            <h2 data-en="Welcome to 4R E-Learning" data-bm="Selamat Datang ke 4R E-Learning">Welcome to 4R E-Learning</h2>
-            <p data-en="Master the principles of Reduce, Reuse, Recycle, and Recover to build a sustainable, cleaner future for our communities and planet."
-               data-bm="Kuasai prinsip Pengurangan, Guna Semula, Kitar Semula, dan Perolehan Semula demi masa depan komuniti dan bumi yang lebih lestari.">
-              Master the principles of Reduce, Reuse, Recycle, and Recover to
-              build a sustainable, cleaner future for our communities and
-              planet.
-            </p>
-            <a href="learn.html" class="btn-hero-primary">
-              <span data-en="Start Learning" data-bm="Mula Belajar">Start Learning</span> <i class="ph-bold ph-arrow-right"></i>
-            </a>
-          </div>
+    <main class="home-main home-redesigned-main">
+      <!-- ================= TOP SPLIT HERO (BANNER LEFT + STACKED CARDS RIGHT) ================= -->
+      <section class="home-split-hero">
+        <!-- Left: 3R Visual Banner -->
+        <div class="home-banner-left">
+          <img
+            src="PIC/3R.png"
+            alt="3R: Reduce, Reuse, Recycle Overview"
+            class="featured-banner-img"
+          />
         </div>
 
-        <!-- Right Banner: Focus on Recovery -->
-        <div class="hero-card hero-recovery-card">
-          <div class="recovery-badge" data-en="⭐ FOCUS AREA" data-bm="⭐ FOKUS UTAMA">⭐ FOCUS AREA</div>
-          <div class="hero-card-content">
-            <div class="hero-icon-bubble recovery-glow-icon">
-              <i class="ph-fill ph-sparkle"></i>
+        <!-- Right: Stacked Welcome & Recovery Cards (Top & Bottom) -->
+        <div class="home-cards-right-stack">
+          <!-- Top Card: Welcome -->
+          <div class="hero-card hero-welcome-card compact-hero-card">
+            <div class="hero-card-content">
+              <div class="hero-inline-header">
+                <div class="hero-icon-bubble small-bubble">
+                  <i class="ph ph-recycle"></i>
+                </div>
+                <h2
+                  data-en="Welcome to 4R E-Learning"
+                  data-bm="Selamat Datang ke 4R E-Learning"
+                >
+                  Welcome to 4R E-Learning
+                </h2>
+              </div>
+              <p
+                data-en="Master the principles of Reduce, Reuse, Recycle, and Recover to build a sustainable, cleaner future for our communities and planet."
+                data-bm="Kuasai prinsip Pengurangan, Guna Semula, Kitar Semula, dan Perolehan Semula demi masa depan komuniti dan bumi yang lebih lestari."
+              >
+                Master the principles of Reduce, Reuse, Recycle, and Recover to
+                build a sustainable, cleaner future for our communities and
+                planet.
+              </p>
+              <a href="learn.html" class="btn-hero-primary">
+                <span data-en="Start Learning" data-bm="Mula Belajar"
+                  >Start Learning</span
+                >
+                <i class="ph-bold ph-arrow-right"></i>
+              </a>
             </div>
-            <h2 data-en="The Missing Link: Discover Recovery" data-bm="Pautan Yang Hilang: Terokai Recovery">The Missing Link: Discover Recovery</h2>
-            <p data-en="While Reduce, Reuse, and Recycle are widely recognized, the 4th 'R' is the vital secret weapon to zero-waste living. Uncover how we safely extract clean energy from what remains."
-               data-bm="Walaupun 3R biasa dikenali, 'R' ke-4 ialah kunci utama menuju kehidupan sifar sisa. Ketahui cara mengekstrak tenaga bersih daripada sisa baki yang tertinggal.">
-              While Reduce, Reuse, and Recycle are widely recognized, the 4th
-              'R' is the vital secret weapon to zero-waste living. Uncover how
-              we safely extract clean energy from what remains.
-            </p>
-            <a href="learn.html?topic=recover" class="btn-hero-recovery">
-              <span data-en="Unlock the 4th R" data-bm="Terokai 'R' Ke-4">Unlock the 4th R</span> <i class="ph-bold ph-arrow-right"></i>
-            </a>
+          </div>
+
+          <!-- Bottom Card: Focus on Recovery -->
+          <div class="hero-card hero-recovery-card compact-hero-card">
+            <div
+              class="recovery-badge"
+              data-en="⭐ FOCUS AREA"
+              data-bm="⭐ FOKUS UTAMA"
+            >
+              ⭐ FOCUS AREA
+            </div>
+            <div class="hero-card-content">
+              <div class="hero-inline-header">
+                <div class="hero-icon-bubble recovery-glow-icon small-bubble">
+                  <i class="ph-fill ph-sparkle"></i>
+                </div>
+                <h2
+                  data-en="The Missing Link: Discover Recovery"
+                  data-bm="Pautan Yang Hilang: Terokai Recovery"
+                >
+                  The Missing Link: Discover Recovery
+                </h2>
+              </div>
+              <p
+                data-en="While Reduce, Reuse, and Recycle are widely recognized, the 4th 'R' is the vital secret weapon to zero-waste living. Uncover how we safely extract clean energy from what remains."
+                data-bm="Walaupun 3R biasa dikenali, 'R' ke-4 ialah kunci utama menuju kehidupan sifar sisa. Ketahui cara mengekstrak tenaga bersih daripada sisa baki yang tertinggal."
+              >
+                While Reduce, Reuse, and Recycle are widely recognized, the 4th
+                'R' is the vital secret weapon to zero-waste living. Uncover how
+                we safely extract clean energy from what remains.
+              </p>
+              <a href="learn.html?topic=recover" class="btn-hero-recovery">
+                <span data-en="Unlock the 4th R" data-bm="Terokai 'R' Ke-4"
+                  >Unlock the 4th R</span
+                >
+                <i class="ph-bold ph-arrow-right"></i>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Recommended Learning Flow Guide (Consolidated 5 Steps) -->
-      <section class="journey-guide-section">
-        <!-- ...rest of your existing code... -->
-
-      <!-- Recommended Learning Flow Guide (Consolidated 5 Steps) -->
-      <section class="journey-guide-section">
+      <!-- ================= PULLED-UP NAVIGATION & QUICK LINKS SECTION ================= -->
+      <section class="home-nav-hub-card">
         <div class="guide-header">
           <i class="ph-fill ph-compass"></i>
           <h2
@@ -170,11 +201,13 @@
             </p>
           </a>
         </div>
-      </section>
 
-      <!-- Quick Links Feature Grid -->
-      <section class="home-quick-links">
-        <div class="quick-row-top">
+        <!-- Quick Links Row -->
+        <div class="home-quick-links-bar">
+          <a href="tips.html" class="quick-card card-tips">
+            <i class="ph-fill ph-map-pin"></i>
+            <span data-en="LOCATIONS" data-bm="LOKASI">LOCATIONS</span>
+          </a>
           <a href="learn.html" class="quick-card card-learn">
             <i class="ph-fill ph-book-open"></i>
             <span data-en="LEARN" data-bm="BELAJAR">LEARN</span>
@@ -187,12 +220,6 @@
             <i class="ph-fill ph-graduation-cap"></i>
             <span data-en="QUIZ" data-bm="KUIZ">QUIZ</span>
           </a>
-        </div>
-        <div class="quick-row-bottom">
-          <a href="tips.html" class="quick-card card-tips">
-            <i class="ph-fill ph-lightbulb"></i>
-            <span data-en="TIPS" data-bm="TIP">TIPS</span>
-          </a>
           <a href="community.html" class="quick-card card-community">
             <i class="ph-fill ph-globe"></i>
             <span data-en="COMMUNITY" data-bm="KOMUNITI">COMMUNITY</span>
@@ -201,7 +228,7 @@
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer >
     <footer>
       <div class="footer-logo">
         <i class="ph ph-recycle"></i> 4R E-Learning Platform
@@ -220,7 +247,7 @@
       >
         Making the world a better place, one step at a time.
       </p>
-    </footer>
+    </footer-->
 
     <!-- Mascot Script -->
     <script src="mascot.js"></script>

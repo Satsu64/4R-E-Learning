@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>4R E-Learning - Tips</title>
+    <title>4R E-Learning - Malaysia Recycling Locations</title>
     <link rel="stylesheet" href="style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700;800;900&display=swap"
@@ -18,7 +18,12 @@
         <i class="ph ph-recycle"></i>
         <div>
           <h1>4R E-Learning</h1>
-          <p>Reduce, Reuse, Recycle, Recover</p>
+          <p
+            data-en="Reduce, Reuse, Recycle, Recover"
+            data-bm="Kurangkan, Guna Semula, Kitar Semula, Peroleh Semula"
+          >
+            Reduce, Reuse, Recycle, Recover
+          </p>
         </div>
       </div>
       <div class="nav-links">
@@ -27,8 +32,8 @@
           <span data-en="Home" data-bm="Utama">Home</span></a
         >
         <a href="tips.html" class="active"
-          ><i class="ph ph-lightbulb"></i>
-          <span data-en="Tips" data-bm="Tip">Tips</span></a
+          ><i class="ph ph-map-pin"></i>
+          <span data-en="Locations" data-bm="Lokasi">Locations</span></a
         >
         <a href="learn.html"
           ><i class="ph ph-book-open"></i>
@@ -57,351 +62,275 @@
       </div>
     </nav>
 
-    <main class="tips-main">
-      <!-- Hero Banner -->
-      <section class="tips-hero-card">
-        <h2 data-en="Start Small, Think Big" data-bm="Mula Kecil, Fikir Jauh">
-          Start Small, Think Big
-        </h2>
-        <p
-          data-en="Remember, every small action counts! You don't have to implement all these tips at once. Start with a few that work best for your lifestyle and gradually incorporate more. Together, we can make a significant positive impact on our planet."
-          data-bm="Ingat, setiap tindakan kecil amat bermakna! Anda tidak perlu mengamalkan semua tip ini sekali gus. Mulakan dengan amalan yang sesuai dengan gaya hidup anda secara beransur-ansur. Bersama-sama, kita mampu memberi impak positif yang besar kepada bumi kita."
-        >
-          Remember, every small action counts! You don't have to implement all
-          these tips at once. Start with a few that work best for your lifestyle
-          and gradually incorporate more. Together, we can make a significant
-          positive impact on our planet.
-        </p>
+    <!-- Copy Address Toast Notification -->
+    <div
+      id="copy-toast"
+      class="toast"
+      style="background: #0f172a; border: 2px solid #10b981"
+    >
+      <i class="ph-bold ph-check-circle" style="color: #10b981"></i>
+      <span id="copy-toast-text">Address copied to clipboard!</span>
+    </div>
+
+    <main class="locator-main-container">
+      <!-- 1. HERO BANNER + QUICK STATS -->
+      <section class="locator-hero-card">
+        <div class="locator-hero-text">
+          <div class="locator-pill-badge">
+            <i class="ph-fill ph-map-trifold"></i>
+            <span
+              data-en="MALAYSIA 4R DROP-OFF DIRECTORY"
+              data-bm="DIREKTORI PUSAT KITAR SEMULA MALAYSIA"
+              >MALAYSIA 4R DROP-OFF DIRECTORY</span
+            >
+          </div>
+          <h1
+            data-en="Where to Recycle & Recover in Malaysia"
+            data-bm="Lokasi Kitar Semula & Perolehan Semula di Malaysia"
+          >
+            Where to Recycle & Recover in Malaysia
+          </h1>
+          <p
+            data-en="Find verified Drive-Thru Recycling Centres (DTRC), DOE E-Waste hubs, Used Cooking Oil buy-back points, and Waste-to-Energy facilities across all Malaysian states."
+            data-bm="Cari Pusat Kitar Semula Pandu Lalu (DTRC), pusat E-Waste berdaftar JAS, pusat belian balik minyak masak terpakai, dan fasiliti Waste-to-Energy di seluruh negeri."
+          >
+            Find verified Drive-Thru Recycling Centres (DTRC), DOE E-Waste hubs,
+            Used Cooking Oil buy-back points, and Waste-to-Energy facilities
+            across all Malaysian states.
+          </p>
+        </div>
+
+        <!-- Mini Preparation Reminder Strip -->
+        <div class="prep-steps-strip">
+          <div class="prep-step-pill">
+            <span class="prep-num">1</span>
+            <span data-en="Empty & Rinse" data-bm="Kosong & Bilas"
+              >Empty & Rinse</span
+            >
+          </div>
+          <i class="ph-bold ph-arrow-right prep-arrow"></i>
+          <div class="prep-step-pill">
+            <span class="prep-num">2</span>
+            <span data-en="Flatten Boxes" data-bm="Leperkan Kotak"
+              >Flatten Boxes</span
+            >
+          </div>
+          <i class="ph-bold ph-arrow-right prep-arrow"></i>
+          <div class="prep-step-pill">
+            <span class="prep-num">3</span>
+            <span data-en="Sort by Stream" data-bm="Asing Ikut Jenis"
+              >Sort by Stream</span
+            >
+          </div>
+          <i class="ph-bold ph-arrow-right prep-arrow"></i>
+          <div class="prep-step-pill prep-cash">
+            <i class="ph-fill ph-coins"></i>
+            <span
+              data-en="Drop Off / Earn Cash!"
+              data-bm="Hantar / Tebus Tunai!"
+              >Drop Off / Earn Cash!</span
+            >
+          </div>
+        </div>
       </section>
 
-      <!-- Interactive Folder Component -->
-      <div class="folder-wrapper" id="folder-wrapper" data-theme="main">
-        <!-- Folder Tabs -->
-        <div class="folder-tabs">
-          <!-- 1. Main Tab (Orange) -->
+      <!-- 2. INTERACTIVE FILTER BAR (REGION TABS + STATE DROPDOWN + SEARCH) -->
+      <section class="locator-controls-panel">
+        <!-- Region Folder-Style Tabs -->
+        <div class="region-tabs-bar">
           <button
             type="button"
-            class="folder-tab tab-main active"
-            data-target="main"
-            onclick="switchTipTab('main', this)"
+            class="region-tab active-region"
+            onclick="selectRegion('all', this)"
           >
-            <span class="tab-spacer"></span>
-          </button>
-
-          <!-- 2. Home Tab -->
-          <button
-            type="button"
-            class="folder-tab tab-home"
-            data-target="home"
-            onclick="switchTipTab('home', this)"
-          >
-            <i class="ph-fill ph-house"></i>
-            <span data-en="HOME" data-bm="RUMAH">HOME</span>
-          </button>
-
-          <!-- 3. Shopping Tab -->
-          <button
-            type="button"
-            class="folder-tab tab-shopping"
-            data-target="shopping"
-            onclick="switchTipTab('shopping', this)"
-          >
-            <i class="ph-fill ph-bag"></i>
-            <span data-en="SHOPPING" data-bm="BELI-BELAH">SHOPPING</span>
-          </button>
-
-          <!-- 4. Food & Kitchen Tab -->
-          <button
-            type="button"
-            class="folder-tab tab-food"
-            data-target="food"
-            onclick="switchTipTab('food', this)"
-          >
-            <i class="ph-fill ph-fork-knife"></i>
-            <span data-en="FOOD & KITCHEN" data-bm="MAKANAN & DAPUR"
-              >FOOD & KITCHEN</span
+            <i class="ph-fill ph-globe-hemisphere-east"></i>
+            <span data-en="All Malaysia" data-bm="Semua Negeri"
+              >All Malaysia</span
             >
           </button>
-
-          <!-- 5. Clothing Tab -->
           <button
             type="button"
-            class="folder-tab tab-clothing"
-            data-target="clothing"
-            onclick="switchTipTab('clothing', this)"
+            class="region-tab"
+            onclick="selectRegion('central', this)"
           >
-            <i class="ph-fill ph-t-shirt"></i>
-            <span data-en="CLOTHING" data-bm="PAKAIAN">CLOTHING</span>
+            <span
+              data-en="Central (KL / Sel / Putrajaya)"
+              data-bm="Tengah (KL / Sel / Putrajaya)"
+              >Central (KL / Sel / Putrajaya)</span
+            >
           </button>
-
-          <!-- 6. Transportation Tab -->
           <button
             type="button"
-            class="folder-tab tab-transport"
-            data-target="transport"
-            onclick="switchTipTab('transport', this)"
+            class="region-tab"
+            onclick="selectRegion('northern', this)"
           >
-            <i class="ph-fill ph-train"></i>
-            <span data-en="TRANSPORTATION" data-bm="PENGANGKUTAN"
-              >TRANSPORTATION</span
+            <span
+              data-en="Northern (Penang / Perak / Kedah / Perlis)"
+              data-bm="Utara (P.Pinang / Perak / Kedah / Perlis)"
+              >Northern (Penang / Perak / Kedah / Perlis)</span
+            >
+          </button>
+          <button
+            type="button"
+            class="region-tab"
+            onclick="selectRegion('southern', this)"
+          >
+            <span
+              data-en="Southern (Johor / Melaka / N.Sembilan)"
+              data-bm="Selatan (Johor / Melaka / N.Sembilan)"
+              >Southern (Johor / Melaka / N.Sembilan)</span
+            >
+          </button>
+          <button
+            type="button"
+            class="region-tab"
+            onclick="selectRegion('eastcoast', this)"
+          >
+            <span
+              data-en="East Coast (Terengganu / Pahang / Kelantan)"
+              data-bm="Pantai Timur (Terengganu / Pahang / Kelantan)"
+              >East Coast (Terengganu / Pahang / Kelantan)</span
+            >
+          </button>
+          <button
+            type="button"
+            class="region-tab"
+            onclick="selectRegion('eastmy', this)"
+          >
+            <span
+              data-en="Sabah, Sarawak & Labuan"
+              data-bm="Sabah, Sarawak & Labuan"
+              >Sabah, Sarawak & Labuan</span
             >
           </button>
         </div>
 
-        <!-- Folder Body -->
-        <div class="folder-body" id="folder-body">
-          <!-- CONTENT 1: MAIN OVERVIEW -->
-          <div class="folder-content active" id="content-main">
-            <div class="folder-main-card">
-              <div class="card-bulb-icon">
-                <i class="ph-bold ph-lightbulb"></i>
-              </div>
-              <h2
-                data-en="Daily Sustainability Tips"
-                data-bm="Tip Kelestarian Harian"
+        <!-- Bottom Filter Controls: State Dropdown + Search + Category Pills -->
+        <div class="filter-tools-row">
+          <div class="filter-inputs-group">
+            <div class="select-wrap">
+              <i class="ph-bold ph-map-pin"></i>
+              <select
+                id="state-filter-select"
+                onchange="applyLocationFilters()"
               >
-                Daily Sustainability Tips
-              </h2>
-              <p
-                data-en="Practical tips to make sustainable living easy and effective"
-                data-bm="Tip praktikal bagi menjadikan gaya hidup lestari lebih mudah dan berkesan"
-              >
-                Practical tips to make sustainable living easy and effective
-              </p>
+                <option
+                  value="all"
+                  data-en="All States & Territories"
+                  data-bm="Semua Negeri & Wilayah"
+                >
+                  All States & Territories
+                </option>
+                <option value="Kuala Lumpur">W.P. Kuala Lumpur</option>
+                <option value="Putrajaya">W.P. Putrajaya</option>
+                <option value="Selangor">Selangor</option>
+                <option value="Johor">Johor</option>
+                <option value="Melaka">Melaka</option>
+                <option value="Negeri Sembilan">Negeri Sembilan</option>
+                <option value="Pulau Pinang">Pulau Pinang</option>
+                <option value="Perak">Perak</option>
+                <option value="Kedah">Kedah</option>
+                <option value="Perlis">Perlis</option>
+                <option value="Terengganu">Terengganu</option>
+                <option value="Pahang">Pahang</option>
+                <option value="Kelantan">Kelantan</option>
+                <option value="Sarawak">Sarawak</option>
+                <option value="Sabah">Sabah</option>
+              </select>
+            </div>
+
+            <div class="search-wrap">
+              <i class="ph-bold ph-magnifying-glass"></i>
+              <input
+                type="text"
+                id="location-search-input"
+                placeholder="Search city, facility, or item (e.g. e-waste, cooking oil)..."
+                data-en="Search city, facility, or item (e.g. e-waste, cooking oil)..."
+                data-bm="Cari bandar, pusat, atau bahan (cth: e-waste, minyak masak)..."
+                oninput="applyLocationFilters()"
+              />
             </div>
           </div>
 
-          <!-- CONTENT 2: HOME -->
-          <div class="folder-content" id="content-home">
-            <ul class="tips-list">
-              <li class="tip-item">
-                <span class="tip-number">1</span>
-                <span
-                  data-en="Turn off lights, fans, and appliances when leaving a room."
-                  data-bm="Padamkan lampu, kipas dan suis perkakasan elektrik apabila meninggalkan bilik."
-                >
-                  Turn off lights, fans, and appliances when leaving a room.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">2</span>
-                <span
-                  data-en="Unplug chargers and electronics to prevent standby phantom power loss."
-                  data-bm="Cabut palam pengecas dan peranti elektronik bagi mengelakkan pembaziran tenaga siap sedia (phantom power)."
-                >
-                  Unplug chargers and electronics to prevent standby phantom
-                  power loss.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">3</span>
-                <span
-                  data-en="Install water-saving aerators on kitchen and bathroom taps."
-                  data-bm="Pasang pengudara (aerator) penjimat air pada kepala paip dapur dan bilik air."
-                >
-                  Install water-saving aerators on kitchen and bathroom taps.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">4</span>
-                <span
-                  data-en="Switch conventional incandescent bulbs to energy-efficient LEDs."
-                  data-bm="Tukarkan mentol pijar konvensional kepada mentol lampu LED jimat tenaga."
-                >
-                  Switch conventional incandescent bulbs to energy-efficient
-                  LEDs.
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- CONTENT 3: SHOPPING -->
-          <div class="folder-content" id="content-shopping">
-            <ul class="tips-list">
-              <li class="tip-item">
-                <span class="tip-number">1</span>
-                <span
-                  data-en="Bring durable canvas tote bags whenever you go grocery shopping."
-                  data-bm="Bawa beg jinjing kanvas tahan lasak setiap kali keluar membeli-belah."
-                >
-                  Bring durable canvas tote bags whenever you go grocery
-                  shopping.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">2</span>
-                <span
-                  data-en="Buy pantry staples in bulk to minimize single-use packaging."
-                  data-bm="Beli barang keperluan dapur secara pukal untuk mengurangkan sisa bungkusan sekali guna."
-                >
-                  Buy pantry staples in bulk to minimize single-use packaging.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">3</span>
-                <span
-                  data-en="Choose products manufactured with certified post-consumer recycled content."
-                  data-bm="Pilih produk yang diperbuat daripada bahan kitar semula pasca-pengguna yang diperakui."
-                >
-                  Choose products manufactured with certified post-consumer
-                  recycled content.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">4</span>
-                <span
-                  data-en="Avoid individually wrapped single-serve snacks and produce."
-                  data-bm="Elakkan membeli snek atau hasil pertanian yang dibungkus plastik satu per satu."
-                >
-                  Avoid individually wrapped single-serve snacks and produce.
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- CONTENT 4: FOOD & KITCHEN -->
-          <div class="folder-content" id="content-food">
-            <ul class="tips-list">
-              <li class="tip-item">
-                <span class="tip-number">1</span>
-                <span
-                  data-en="Plan weekly meals in advance to prevent perishable ingredients from spoiling."
-                  data-bm="Rancang menu mingguan lebih awal bagi mengelakkan bahan mentah mudah rosak terbuang."
-                >
-                  Plan weekly meals in advance to prevent perishable ingredients
-                  from spoiling.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">2</span>
-                <span
-                  data-en="Compost fruit rinds, vegetable peels, and coffee grounds at home."
-                  data-bm="Komposkan kulit buah, sisa sayuran dan serbuk kopi terpakai di rumah."
-                >
-                  Compost fruit rinds, vegetable peels, and coffee grounds at
-                  home.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">3</span>
-                <span
-                  data-en="Store food in clear airtight glass containers to keep items fresh longer."
-                  data-bm="Simpan lebihan makanan dalam bekas kaca kedap udara agar tahan segar lebih lama."
-                >
-                  Store food in clear airtight glass containers to keep items
-                  fresh longer.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">4</span>
-                <span
-                  data-en="Repurpose vegetable scraps into homemade cooking broth before discarding."
-                  data-bm="Guna semula sisa sayuran bersih untuk dijadikan air rebusan stok sup sebelum dibuang."
-                >
-                  Repurpose vegetable scraps into homemade cooking broth before
-                  discarding.
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- CONTENT 5: CLOTHING -->
-          <div class="folder-content" id="content-clothing">
-            <ul class="tips-list">
-              <li class="tip-item">
-                <span class="tip-number">1</span>
-                <span
-                  data-en="Wash garments in cold water and air-dry them on laundry racks."
-                  data-bm="Basuh pakaian dengan air sejuk dan jemur di ampaian udara semula jadi."
-                >
-                  Wash garments in cold water and air-dry them on laundry racks.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">2</span>
-                <span
-                  data-en="Mend loose buttons and repair torn seams instead of throwing clothes out."
-                  data-bm="Jahit semula butang yang tercabut dan baiki jahitan koyak daripada terus membuang pakaian."
-                >
-                  Mend loose buttons and repair torn seams instead of throwing
-                  clothes out.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">3</span>
-                <span
-                  data-en="Donate gently-worn clothing to local charitable shelters or thrift stores."
-                  data-bm="Dermakan pakaian elok yang tidak lagi dipakai ke pusat kebajikan atau kedai pakaian terpakai."
-                >
-                  Donate gently-worn clothing to local charitable shelters or
-                  thrift stores.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">4</span>
-                <span
-                  data-en="Choose timeless, durable natural fabrics over fast-fashion synthetic blends."
-                  data-bm="Pilih fabrik semula jadi tahan lasak berbanding pakaian fesyen pantas (fast-fashion) berkualiti rendah."
-                >
-                  Choose timeless, durable natural fabrics over fast-fashion
-                  synthetic blends.
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- CONTENT 6: TRANSPORTATION -->
-          <div class="folder-content" id="content-transport">
-            <ul class="tips-list">
-              <li class="tip-item">
-                <span class="tip-number">1</span>
-                <span
-                  data-en="Carpool or share rides with colleagues, neighbors, and friends."
-                  data-bm="Berkongsi kenderaan (carpool) bersama rakan sekerja, jiran atau kawan-kawan."
-                >
-                  Carpool or share rides with colleagues, neighbors, and
-                  friends.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">2</span>
-                <span
-                  data-en="Use public transit buses and commuter trains for regular daily commutes."
-                  data-bm="Gunakan perkhidmatan bas awam atau tren komuter untuk perjalanan harian."
-                >
-                  Use public transit buses and commuter trains for regular daily
-                  commutes.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">3</span>
-                <span
-                  data-en="Walk or cycle for short neighborhood errands to cut carbon emissions."
-                  data-bm="Berjalan kaki atau berbasikal bagi urusan jarak dekat untuk mengurangkan pelepasan karbon."
-                >
-                  Walk or cycle for short neighborhood errands to cut carbon
-                  emissions.
-                </span>
-              </li>
-              <li class="tip-item">
-                <span class="tip-number">4</span>
-                <span
-                  data-en="Maintain proper tire pressure to improve vehicle fuel economy."
-                  data-bm="Pastikan tekanan angin tayar sentiasa optimum untuk kecekapan penggunaan bahan api kenderaan."
-                >
-                  Maintain proper tire pressure to improve vehicle fuel economy.
-                </span>
-              </li>
-            </ul>
+          <!-- Waste Type Filter Chips -->
+          <div class="type-filter-chips">
+            <button
+              type="button"
+              class="type-chip active-chip"
+              onclick="selectTypeChip('all', this)"
+            >
+              <span data-en="All Types" data-bm="Semua Jenis">All Types</span>
+            </button>
+            <button
+              type="button"
+              class="type-chip"
+              onclick="selectTypeChip('dtrc', this)"
+            >
+              <i class="ph-fill ph-car"></i>
+              <span data-en="Drive-Thru (DTRC)" data-bm="Pandu Lalu (DTRC)"
+                >Drive-Thru (DTRC)</span
+              >
+            </button>
+            <button
+              type="button"
+              class="type-chip"
+              onclick="selectTypeChip('ewaste', this)"
+            >
+              <i class="ph-fill ph-desktop"></i>
+              <span data-en="E-Waste" data-bm="E-Waste">E-Waste</span>
+            </button>
+            <button
+              type="button"
+              class="type-chip"
+              onclick="selectTypeChip('oil_fabric', this)"
+            >
+              <i class="ph-fill ph-drop"></i>
+              <span
+                data-en="Cooking Oil & Fabric"
+                data-bm="Minyak Masak & Fabrik"
+                >Cooking Oil & Fabric</span
+              >
+            </button>
+            <button
+              type="button"
+              class="type-chip chip-recovery"
+              onclick="selectTypeChip('recovery', this)"
+            >
+              <i class="ph-fill ph-lightning"></i>
+              <span data-en="Recovery & WtE" data-bm="Recovery & WtE"
+                >Recovery & WtE</span
+              >
+            </button>
           </div>
         </div>
+      </section>
+
+      <!-- 3. RESULTS COUNTER + CARDS GRID -->
+      <div class="results-status-bar">
+        <span id="results-count-label"
+          >Showing 18 Recycling & Recovery Locations</span
+        >
+        <button
+          type="button"
+          class="btn-reset-filters"
+          onclick="resetAllFilters()"
+        >
+          <i class="ph-bold ph-arrow-counter-clockwise"></i>
+          <span data-en="Reset Filters" data-bm="Set Semula"
+            >Reset Filters</span
+          >
+        </button>
       </div>
+
+      <section class="locations-cards-grid" id="locations-cards-grid">
+        <!-- Populated dynamically via JS -->
+      </section>
     </main>
 
     <!-- Global Recommended Learning Flow Guide -->
     <section
       class="journey-guide-section"
-      style="max-width: 950px; margin: 40px auto 30px auto; width: 100%"
+      style="max-width: 1180px; margin: 30px auto 30px auto; width: 95%"
     >
       <div class="guide-header">
         <i class="ph-fill ph-compass"></i>
@@ -474,58 +403,707 @@
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-      <div class="footer-logo">
-        <i class="ph ph-recycle"></i> 4R E-Learning Platform
-      </div>
-      <p
-        class="footer-text"
-        data-en="Learn about Reduce, Reuse, Recycle, and Recovery"
-        data-bm="Pelajari mengenai Reduce, Reuse, Recycle, dan Recovery"
-      >
-        Learn about Reduce, Reuse, Recycle, and Recovery
-      </p>
-      <p
-        class="footer-text"
-        data-en="Making the world a better place, one step at a time."
-        data-bm="Menjadikan bumi lebih lestari, selangkah demi selangkah."
-      >
-        Making the world a better place, one step at a time.
-      </p>
-    </footer>
-
-    <!-- Tab Switching Script -->
-    <script>
-      function switchTipTab(targetName, clickedButton) {
-        document
-          .querySelectorAll(".folder-tab")
-          .forEach((tab) => tab.classList.remove("active"));
-        clickedButton.classList.add("active");
-
-        const wrapper = document.getElementById("folder-wrapper");
-        wrapper.setAttribute("data-theme", targetName);
-
-        const folderBody = document.getElementById("folder-body");
-        if (targetName === "main") {
-          folderBody.style.borderTopLeftRadius = "0";
-        } else {
-          folderBody.style.borderTopLeftRadius = "24px";
-        }
-
-        document
-          .querySelectorAll(".folder-content")
-          .forEach((content) => content.classList.remove("active"));
-        const targetContent = document.getElementById("content-" + targetName);
-        if (targetContent) {
-          targetContent.classList.add("active");
-        }
-      }
-    </script>
-
-    <!-- Mascot Script -->
+    <!-- Mascot & Language Scripts -->
     <script src="mascot.js"></script>
-    <!-- Language Script (Required for translations to toggle) -->
     <script src="lang.js"></script>
+
+    <!-- Malaysia Recycling & Recovery Database + Interactive Filtering -->
+    <script>
+      const malaysiaLocations = [
+        // --- CENTRAL REGION ---
+        {
+          id: 1,
+          region: "central",
+          state: "Kuala Lumpur",
+          types: ["dtrc", "ewaste", "oil_fabric"],
+          badge_en: "Drive-Thru Buy-Back",
+          badge_bm: "Pandu Lalu (Tunai)",
+          badgeClass: "loc-badge-green",
+          name: "Alam Flora DTRC Jalan Bunus 6 & Jalan San Peng",
+          address: "Jalan Bunus 6 / Jalan San Peng, 50100 Kuala Lumpur",
+          hours_en: "Mon – Sun: 10:00 AM – 5:00 PM",
+          hours_bm: "Isnin – Ahad: 10:00 PG – 5:00 PTG",
+          items_en: [
+            "Paper & Cardboard",
+            "Plastics & Cans",
+            "Used Cooking Oil",
+            "Small E-Waste",
+          ],
+          items_bm: [
+            "Kertas & Kadbod",
+            "Plastik & Tin",
+            "Minyak Masak Terpakai",
+            "E-Waste Kecil",
+          ],
+          note_en:
+            "Instant cash-for-trash buy-back counter operated by Alam Flora & SWCorp.",
+          note_bm:
+            "Kaunter belian balik tunai serta-merta kendalian Alam Flora & SWCorp.",
+        },
+        {
+          id: 2,
+          region: "central",
+          state: "Kuala Lumpur",
+          types: ["dtrc", "oil_fabric"],
+          badge_en: "Award-Winning DTRC",
+          badge_bm: "DTRC Terbaik SWCorp",
+          badgeClass: "loc-badge-green",
+          name: "DTRC AEON BiG Wangsa Maju",
+          address:
+            "Lot F1.01, AEON BiG Wangsa Maju, Seksyen 5, 53300 Kuala Lumpur",
+          hours_en: "Daily: 9:00 AM – 6:00 PM",
+          hours_bm: "Setiap Hari: 9:00 PG – 6:00 PTG",
+          items_en: [
+            "Paper",
+            "Plastics",
+            "Aluminum",
+            "Used Cooking Oil",
+            "Fabrics",
+          ],
+          items_bm: [
+            "Kertas",
+            "Plastik",
+            "Aluminium",
+            "Minyak Masak",
+            "Fabrik",
+          ],
+          note_en:
+            "Recognized with SWCorp's Special DTRC Award for accessible urban drive-thru drop-offs.",
+          note_bm:
+            "Penerima Anugerah Khas DTRC SWCorp untuk kemudahan kitar semula pandu lalu.",
+        },
+        {
+          id: 3,
+          region: "central",
+          state: "Putrajaya",
+          types: ["dtrc", "ewaste", "oil_fabric"],
+          badge_en: "SWCorp HQ & FIKS Hub",
+          badge_bm: "Hab HQ SWCorp & FIKS",
+          badgeClass: "loc-badge-teal",
+          name: "KitaRecycle DTRC @ SWCorp HQ & Alam Flora FIKS",
+          address:
+            "Blok J, MKN Embassy Techzone, Cyberjaya / Presint 5 & Presint 9, Putrajaya",
+          hours_en: "Mon – Sat: 9:00 AM – 5:00 PM",
+          hours_bm: "Isnin – Sabtu: 9:00 PG – 5:00 PTG",
+          items_en: [
+            "All 3R Recyclables",
+            "Computers & Phones",
+            "Used Cooking Oil",
+            "Education Tours",
+          ],
+          items_bm: [
+            "Semua Sisa 3R",
+            "Komputer & Telefon",
+            "Minyak Masak",
+            "Lawatan Pendidikan",
+          ],
+          note_en:
+            "One-stop recycling innovation facility (FIKS) and official SWCorp drive-thru buy-back centre.",
+          note_bm:
+            "Pusat inovasi kitar semula sehenti (FIKS) dan pusat pandu lalu rasmi SWCorp.",
+        },
+        {
+          id: 4,
+          region: "central",
+          state: "Selangor",
+          types: ["dtrc", "ewaste", "oil_fabric"],
+          badge_en: "Automated Buy-Back",
+          badge_bm: "Pusat Belian Balik",
+          badgeClass: "loc-badge-blue",
+          name: "IPC Recycling & Buy-Back Centre (Mutiara Damansara)",
+          address:
+            "Level P1, IPC Shopping Centre, No. 2 Jalan PJU 7/2, 47800 Petaling Jaya, Selangor",
+          hours_en: "Daily: 10:00 AM – 6:00 PM",
+          hours_bm: "Setiap Hari: 10:00 PG – 6:00 PTG",
+          items_en: [
+            "Paper & Cartons",
+            "Glass & Metal",
+            "E-Waste",
+            "Textiles",
+            "Food Waste",
+          ],
+          items_bm: [
+            "Kertas & Kotak",
+            "Kaca & Logam",
+            "E-Waste",
+            "Tekstil",
+            "Sisa Makanan",
+          ],
+          note_en:
+            "Earn cash or e-wallet rewards via automated weighing stations for sorted household items.",
+          note_bm:
+            "Tebus tunai atau ganjaran e-dompet melalui penimbang automatik bagi sisa terasing.",
+        },
+        {
+          id: 5,
+          region: "central",
+          state: "Selangor",
+          types: ["recovery"],
+          badge_en: "Biogas Recovery Plant",
+          badge_bm: "Loji Perolehan Biogas",
+          badgeClass: "loc-badge-orange",
+          name: "Bukit Tagar Sanitary Landfill & Biogas Power Plant",
+          address:
+            "Lot 1721, Mukim Sungai Tinggi, 45600 Bestari Jaya, Hulu Selangor, Selangor",
+          hours_en: "Industrial Facility (Scheduled Tours via JPSPN)",
+          hours_bm: "Fasiliti Industri (Lawatan Berjadual melalui JPSPN)",
+          items_en: [
+            "Landfill Methane Capture",
+            "Green Grid Electricity (10+ MW)",
+            "Leachate Treatment",
+          ],
+          items_bm: [
+            "Penuaian Gas Metana",
+            "Elektrik Grid Hijau (10+ MW)",
+            "Rawatan Air Larut Resap",
+          ],
+          note_en:
+            "Captures landfill methane gas to generate renewable electricity for the TNB national grid.",
+          note_bm:
+            "Menuai gas metana tapak pelupusan untuk menjana tenaga elektrik hijau ke grid TNB.",
+        },
+
+        // --- SOUTHERN REGION ---
+        {
+          id: 6,
+          region: "southern",
+          state: "Negeri Sembilan",
+          types: ["dtrc", "ewaste", "oil_fabric"],
+          badge_en: "Trash-to-Cash DTRC",
+          badge_bm: "DTRC Trash-to-Cash",
+          badgeClass: "loc-badge-green",
+          name: "SWCorp Drive-Thru Recycle Centre (DTRC) Rembau & Seremban 2",
+          address:
+            "Hadapan Pejabat Pendidikan Daerah Rembau / AEON Seremban 2, Negeri Sembilan",
+          hours_en: "Sat: 9:00 AM – 1:00 PM / 2:00 PM – 6:00 PM",
+          hours_bm: "Sabtu: 9:00 PG – 1:00 PTG / 2:00 PTG – 6:00 PTG",
+          items_en: [
+            "Paper & Boxes",
+            "Used Cooking Oil",
+            "Fabrics & Clothes",
+            "Car Batteries & E-Waste",
+          ],
+          items_bm: [
+            "Kertas & Kotak",
+            "Minyak Masak Terpakai",
+            "Fabrik & Baju",
+            "Bateri & E-Waste",
+          ],
+          note_en:
+            "Accepts 13+ recyclable streams including old textiles, car batteries, and used cooking oil.",
+          note_bm:
+            "Menerima lebih 13 jenis barangan termasuk pakaian lama, bateri kereta dan minyak masak.",
+        },
+        {
+          id: 7,
+          region: "southern",
+          state: "Negeri Sembilan",
+          types: ["recovery"],
+          badge_en: "Waste-to-Energy (WtE)",
+          badge_bm: "Loji Sisa-ke-Tenaga",
+          badgeClass: "loc-badge-orange",
+          name: "Tanah Merah Waste-to-Energy (WtE) Thermal Plant",
+          address:
+            "Kawasan Pengurusan Sisa Bersepadu Tanah Merah, 71960 Port Dickson, Negeri Sembilan",
+          hours_en: "Commercial Recovery Facility",
+          hours_bm: "Fasiliti Perolehan Tenaga Komersial",
+          items_en: [
+            "Non-Recyclable Residual Waste",
+            "Thermal Steam Turbines",
+            "20+ MW Clean Power",
+          ],
+          items_bm: [
+            "Sisa Baki Tidak Boleh Kitar",
+            "Turbin Stim Termal",
+            "20+ MW Tenaga Bersih",
+          ],
+          note_en:
+            "Malaysia's flagship commercial WtE plant converting 1,000+ tonnes of daily waste into electricity.",
+          note_bm:
+            "Loji WtE komersial utama negara yang merawat 1,000+ tan sisa harian menjadi elektrik.",
+        },
+        {
+          id: 8,
+          region: "southern",
+          state: "Melaka",
+          types: ["dtrc", "recovery"],
+          badge_en: "DTRC & MRF/RDF Hub",
+          badge_bm: "Hab DTRC & MRF/RDF",
+          badgeClass: "loc-badge-blue",
+          name: "DumpExpress DTRC Bukit Serindit & Sg Udang MRF",
+          address:
+            "Bukit Serindit, 75400 Melaka / Tapak Pelupusan Sanitari Sg Udang, Melaka",
+          hours_en: "Mon – Sat: 8:30 AM – 5:00 PM",
+          hours_bm: "Isnin – Sabtu: 8:30 PG – 5:00 PTG",
+          items_en: [
+            "Paper, Plastic, Metal",
+            "Refuse-Derived Fuel (RDF)",
+            "E-Waste (Jaya Jusco Melaka)",
+          ],
+          items_bm: [
+            "Kertas, Plastik, Logam",
+            "Bahan Api RDF",
+            "E-Waste (Jaya Jusco Melaka)",
+          ],
+          note_en:
+            "Public drive-thru drop-off in Bukit Serindit alongside mechanical MRF recovery in Sg Udang.",
+          note_bm:
+            "Pusat pandu lalu awam di Bukit Serindit serta kemudahan MRF mekanikal di Sg Udang.",
+        },
+        {
+          id: 9,
+          region: "southern",
+          state: "Johor",
+          types: ["dtrc", "ewaste"],
+          badge_en: "KITARecycle & E-Waste",
+          badge_bm: "KITARecycle & E-Waste",
+          badgeClass: "loc-badge-teal",
+          name: "SWM Environment KITARecycle Hub & Taman Setia Indah",
+          address:
+            "Taman Setia Indah / UTM Skudai Collection Point, 81100 Johor Bahru, Johor",
+          hours_en: "Mon – Sat: 10:00 AM – 5:00 PM",
+          hours_bm: "Isnin – Sabtu: 10:00 PG – 5:00 PTG",
+          items_en: [
+            "25+ Recyclable Types",
+            "Household Appliances",
+            "Computers & Cables",
+            "Reward Points",
+          ],
+          items_bm: [
+            "25+ Jenis Kitar Semula",
+            "Perkakas Elektrik",
+            "Komputer & Kabel",
+            "Mata Ganjaran",
+          ],
+          note_en:
+            "Scan your KITARecycle QR barcode to earn redeemable reward points for every kilogram dropped off.",
+          note_bm:
+            "Imbas kod bar QR KITARecycle untuk mengumpul mata ganjaran tunai bagi setiap kilogram sisa.",
+        },
+
+        // --- NORTHERN REGION ---
+        {
+          id: 10,
+          region: "northern",
+          state: "Pulau Pinang",
+          types: ["ewaste", "dtrc"],
+          badge_en: "Community & E-Waste Hub",
+          badge_bm: "Hab Komuniti & E-Waste",
+          badgeClass: "loc-badge-blue",
+          name: "MBPP / Sunshine Jelutong & Taman Pandan Butterworth Centres",
+          address:
+            "Jalan Lenggong, 11600 Jelutong / Taman Pandan, 13400 Butterworth, Pulau Pinang",
+          hours_en:
+            "Tue & Thu: 7:00 PM – 10:00 PM | Weekends: 8:00 AM – 5:00 PM",
+          hours_bm:
+            "Selasa & Khamis: 7:00 MLM – 10:00 MLM | Hujung Minggu: 8:00 PG – 5:00 PTG",
+          items_en: [
+            "TVs & Computers",
+            "Radios & Electronics",
+            "Paper & Plastics",
+            "Glass Bottles",
+          ],
+          items_bm: [
+            "TV & Komputer",
+            "Radio & Elektronik",
+            "Kertas & Plastik",
+            "Botol Kaca",
+          ],
+          note_en:
+            "Registered municipal e-waste and household recycling drop-off points across Island & Seberang Perai.",
+          note_bm:
+            "Pusat pengumpulan e-waste dan kitar semula berdaftar di bahagian Pulau dan Seberang Perai.",
+        },
+        {
+          id: 11,
+          region: "northern",
+          state: "Perak",
+          types: ["dtrc", "recovery"],
+          badge_en: "3R Education & Island WtE",
+          badge_bm: "Pendidikan 3R & Termal",
+          badgeClass: "loc-badge-orange",
+          name: "Tzu Chi Ipoh Recycling Centre & Pulau Pangkor Thermal Plant",
+          address:
+            "Ipoh, Perak / Loji Rawatan Termal Pulau Pangkor, 32300 Perak",
+          hours_en: "Community Centre: Weekends 9:00 AM – 1:00 PM",
+          hours_bm: "Pusat Komuniti: Hujung Minggu 9:00 PG – 1:00 PTG",
+          items_en: [
+            "Sorted Household 3R",
+            "Clean Plastics & Metals",
+            "Island Thermal Recovery",
+          ],
+          items_bm: [
+            "Sisa 3R Terasing",
+            "Plastik & Logam Bersih",
+            "Rawatan Termal Pulau",
+          ],
+          note_en:
+            "Combines volunteer-driven community sorting in Ipoh with SWCorp's island incinerator in Pangkor.",
+          note_bm:
+            "Menggabungkan pusat pengasingan komuniti di Ipoh dan insinerator pulau SWCorp di Pangkor.",
+        },
+        {
+          id: 12,
+          region: "northern",
+          state: "Kedah",
+          types: ["dtrc", "oil_fabric", "recovery"],
+          badge_en: "DTRC & Langkawi WtE",
+          badge_bm: "DTRC & Termal Langkawi",
+          badgeClass: "loc-badge-green",
+          name: "E-Idaman / SWCorp DTRC Alor Setar & Pulau Langkawi Incinerator",
+          address:
+            "Alor Setar, Kedah / Loji Insinerator Pulau Langkawi, 07000 Kedah",
+          hours_en: "Mon – Sat: 9:00 AM – 5:00 PM",
+          hours_bm: "Isnin – Sabtu: 9:00 PG – 5:00 PTG",
+          items_en: [
+            "Cash-for-Trash 3R",
+            "Used Cooking Oil",
+            "Old Textiles",
+            "Island Waste Recovery",
+          ],
+          items_bm: [
+            "Kitar Semula Tunai",
+            "Minyak Masak Terpakai",
+            "Pakaian Lama",
+            "Perolehan Sisa Pulau",
+          ],
+          note_en:
+            "Drive-thru buy-back counters on the mainland plus thermal energy recovery on Langkawi Island.",
+          note_bm:
+            "Kaunter belian balik pandu lalu di tanah besar serta loji rawatan termal di Pulau Langkawi.",
+        },
+        {
+          id: 13,
+          region: "northern",
+          state: "Perlis",
+          types: ["dtrc", "oil_fabric"],
+          badge_en: "Drive-Thru Buy-Back",
+          badge_bm: "Pandu Lalu (DTRC)",
+          badgeClass: "loc-badge-green",
+          name: "SWCorp & E-Idaman Drive-Thru Recycling Centre Kangar",
+          address: "Kangar, 01000 Perlis",
+          hours_en: "Mon – Fri: 9:00 AM – 4:30 PM",
+          hours_bm: "Isnin – Jumaat: 9:00 PG – 4:30 PTG",
+          items_en: ["Paper & Cardboard", "Plastics & Tin", "Used Cooking Oil"],
+          items_bm: [
+            "Kertas & Kadbod",
+            "Plastik & Tin",
+            "Minyak Masak Terpakai",
+          ],
+          note_en:
+            "Convenient roadside drop-off and weighing station for Perlis households and schools.",
+          note_bm:
+            "Pusat timbangan dan penghantaran pandu lalu untuk isi rumah dan sekolah di Perlis.",
+        },
+
+        // --- EAST COAST REGION ---
+        {
+          id: 14,
+          region: "eastcoast",
+          state: "Terengganu",
+          types: ["dtrc", "ewaste", "oil_fabric"],
+          badge_en: "Municipal & E-Waste Hub",
+          badge_bm: "Hab Perbandaran & E-Waste",
+          badgeClass: "loc-badge-teal",
+          name: "MBKT / Alam Flora Community Recycling & E-Waste Centre",
+          address: "Kuala Terengganu, 20000 Terengganu",
+          hours_en: "Sun – Thu: 8:30 AM – 4:30 PM",
+          hours_bm: "Ahad – Khamis: 8:30 PG – 4:30 PTG",
+          items_en: [
+            "Paper, Plastic & Cans",
+            "Household E-Waste",
+            "Used Cooking Oil",
+            "Fabric Bins",
+          ],
+          items_bm: [
+            "Kertas, Plastik & Tin",
+            "E-Waste Isi Rumah",
+            "Minyak Masak Terpakai",
+            "Tong Fabrik",
+          ],
+          note_en:
+            "Drop off sorted recyclables, used cooking oil, and small electronics at designated KT hubs.",
+          note_bm:
+            "Hantar sisa kitar semula terasing, minyak masak terpakai dan elektronik kecil di hab KT.",
+        },
+        {
+          id: 15,
+          region: "eastcoast",
+          state: "Pahang",
+          types: ["dtrc", "recovery"],
+          badge_en: "MRF & Thermal Plants",
+          badge_bm: "MRF & Loji Termal",
+          badgeClass: "loc-badge-orange",
+          name: "Alam Flora Kuantan Buy-Back, Belenggu MRF & Cameron Highlands WtE",
+          address:
+            "Kuantan / Tapak Sanitari Belenggu (Temerloh) / Cameron Highlands & Pulau Tioman, Pahang",
+          hours_en: "Mon – Sat: 9:00 AM – 5:00 PM",
+          hours_bm: "Isnin – Sabtu: 9:00 PG – 5:00 PTG",
+          items_en: [
+            "Buy-Back Recyclables",
+            "Mechanical MRF Recovery",
+            "Highland & Island Incinerators",
+          ],
+          items_bm: [
+            "Belian Balik 3R",
+            "Perolehan Mekanikal MRF",
+            "Insinerator Tanah Tinggi & Pulau",
+          ],
+          note_en:
+            "Pahang hosts public buy-back centres in Kuantan plus SWCorp's MRF and thermal plants.",
+          note_bm:
+            "Pahang mempunyai pusat belian balik di Kuantan serta kemudahan MRF dan loji termal SWCorp.",
+        },
+        {
+          id: 16,
+          region: "eastcoast",
+          state: "Kelantan",
+          types: ["ewaste", "dtrc"],
+          badge_en: "DOE Registered E-Waste",
+          badge_bm: "Pusat E-Waste Berdaftar",
+          badgeClass: "loc-badge-blue",
+          name: "Kota Bharu Registered E-Waste & Recycling Collection Hub",
+          address: "Kota Bharu, 15000 Kelantan (DOE MyEwaste Directory)",
+          hours_en: "Sun – Thu: 9:00 AM – 5:00 PM",
+          hours_bm: "Ahad – Khamis: 9:00 PG – 5:00 PTG",
+          items_en: [
+            "Air Conditioners & Fridges",
+            "Computers & Laptops",
+            "Scrap Metal & Paper",
+          ],
+          items_bm: [
+            "Penyaman Udara & Peti Sejuk",
+            "Komputer & Komputer Riba",
+            "Logam & Kertas",
+          ],
+          note_en:
+            "Licensed Department of Environment (DOE) collection point for safe e-waste recovery.",
+          note_bm:
+            "Pusat pengumpulan berlesen Jabatan Alam Sekitar (JAS) bagi pelupusan e-waste selamat.",
+        },
+
+        // --- EAST MALAYSIA (SABAH & SARAWAK) ---
+        {
+          id: 17,
+          region: "eastmy",
+          state: "Sarawak",
+          types: ["dtrc", "ewaste", "oil_fabric"],
+          badge_en: "Kuching Recycling Network",
+          badge_bm: "Rangkaian Kitar Semula Kuching",
+          badgeClass: "loc-badge-green",
+          name: "Tzu Chi Kuching (Pending & Stutong Baru) & Bako Kaya Recycling",
+          address:
+            "Jalan Datuk Abang Abdul Rahim 7C / Lorong 18B Stutong Baru / Batu 10 Jalan Kuap, Kuching",
+          hours_en: "Tue, Thu, Sat: 9:00 AM – 3:30 PM",
+          hours_bm: "Selasa, Khamis, Sabtu: 9:00 PG – 3:30 PTG",
+          items_en: [
+            "Paper & Cardboard",
+            "Metals & Aluminum",
+            "Plastics & Glass",
+            "Clothes & E-Waste",
+          ],
+          items_bm: [
+            "Kertas & Kadbod",
+            "Logam & Aluminium",
+            "Plastik & Kaca",
+            "Pakaian & E-Waste",
+          ],
+          note_en:
+            "Active community and commercial drop-off network serving Kuching residents and businesses.",
+          note_bm:
+            "Rangkaian pusat kitar semula komuniti dan komersial aktif di sekitar bandar raya Kuching.",
+        },
+        {
+          id: 18,
+          region: "eastmy",
+          state: "Sabah",
+          types: ["dtrc", "oil_fabric"],
+          badge_en: "Zero-Waste & DBKK Hub",
+          badge_bm: "Hab Sifar Sisa & DBKK",
+          badgeClass: "loc-badge-teal",
+          name: "Pusat Lestari DBKK & Okuri Zero Waste Station Kota Kinabalu",
+          address:
+            "Lorong Dewan, Pusat Bandar KK / Luyang Commercial Centre, 88300 Kota Kinabalu, Sabah",
+          hours_en: "Mon – Sat: 8:30 AM – 5:00 PM",
+          hours_bm: "Isnin – Sabtu: 8:30 PG – 5:00 PTG",
+          items_en: [
+            "Clean Recyclables",
+            "Refill & Zero-Waste",
+            "Textiles",
+            "Household Plastics",
+          ],
+          items_bm: [
+            "Sisa Kitar Semula Bersih",
+            "Isian Semula Sifar Sisa",
+            "Tekstil",
+            "Plastik Isi Rumah",
+          ],
+          note_en:
+            "Promotes urban recycling, bulk refills, and sustainable waste diversion across Kota Kinabalu.",
+          note_bm:
+            "Menggalakkan kitar semula bandar, isian semula pukal dan pengurangan sisa di Kota Kinabalu.",
+        },
+      ];
+
+      // ================== FILTER & RENDER CONTROLLER ==================
+      let selectedRegion = "all";
+      let selectedType = "all";
+
+      function selectRegion(region, btnEl) {
+        selectedRegion = region;
+        document
+          .querySelectorAll(".region-tab")
+          .forEach((t) => t.classList.remove("active-region"));
+        if (btnEl) btnEl.classList.add("active-region");
+
+        // Reset state dropdown to 'all' when switching region tabs so results aren't hidden
+        document.getElementById("state-filter-select").value = "all";
+        applyLocationFilters();
+      }
+
+      function selectTypeChip(type, btnEl) {
+        selectedType = type;
+        document
+          .querySelectorAll(".type-chip")
+          .forEach((c) => c.classList.remove("active-chip"));
+        if (btnEl) btnEl.classList.add("active-chip");
+        applyLocationFilters();
+      }
+
+      function resetAllFilters() {
+        selectedRegion = "all";
+        selectedType = "all";
+        document.getElementById("state-filter-select").value = "all";
+        document.getElementById("location-search-input").value = "";
+
+        document.querySelectorAll(".region-tab").forEach((t, idx) => {
+          t.classList.toggle("active-region", idx === 0);
+        });
+        document.querySelectorAll(".type-chip").forEach((c, idx) => {
+          c.classList.toggle("active-chip", idx === 0);
+        });
+        applyLocationFilters();
+      }
+
+      function copyLocationAddress(address) {
+        navigator.clipboard.writeText(address).then(() => {
+          const lang = localStorage.getItem("site_lang") || "en";
+          const toast = document.getElementById("copy-toast");
+          const toastTxt = document.getElementById("copy-toast-text");
+          toastTxt.textContent =
+            lang === "bm"
+              ? "Alamat berjaya disalin!"
+              : "Address copied to clipboard!";
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 2200);
+        });
+      }
+
+      function applyLocationFilters() {
+        const lang = localStorage.getItem("site_lang") || "en";
+        const isBm = lang === "bm";
+        const stateVal = document.getElementById("state-filter-select").value;
+        const query = document
+          .getElementById("location-search-input")
+          .value.trim()
+          .toLowerCase();
+
+        const filtered = malaysiaLocations.filter((loc) => {
+          const matchRegion =
+            selectedRegion === "all" || loc.region === selectedRegion;
+          const matchState = stateVal === "all" || loc.state === stateVal;
+          const matchType =
+            selectedType === "all" || loc.types.includes(selectedType);
+
+          const searchableText = [
+            loc.name,
+            loc.state,
+            loc.address,
+            ...loc.items_en,
+            ...loc.items_bm,
+            loc.note_en,
+            loc.note_bm,
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          const matchSearch = !query || searchableText.includes(query);
+          return matchRegion && matchState && matchType && matchSearch;
+        });
+
+        // Update Results Counter
+        const countEl = document.getElementById("results-count-label");
+        countEl.textContent = isBm
+          ? `Memaparkan ${filtered.length} Lokasi Kitar Semula & Perolehan Semula`
+          : `Showing ${filtered.length} Recycling & Recovery Locations`;
+
+        const grid = document.getElementById("locations-cards-grid");
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-locations-box">
+              <i class="ph-bold ph-magnifying-glass"></i>
+              <h3>${isBm ? "Tiada lokasi ditemui" : "No matching locations found"}</h3>
+              <p>${isBm ? "Cuba tukar penapis negeri atau kata kunci carian anda." : "Try adjusting your state filter or search keywords."}</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((loc) => {
+            const itemsList = (isBm ? loc.items_bm : loc.items_en)
+              .map(
+                (item) =>
+                  `<span class="accepted-item-tag"><i class="ph-bold ph-check"></i> ${item}</span>`,
+              )
+              .join("");
+
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.name + " " + loc.address)}`;
+
+            return `
+            <article class="location-card">
+              <div class="loc-card-top">
+                <span class="loc-state-pill"><i class="ph-fill ph-map-pin"></i> ${loc.state}</span>
+                <span class="loc-type-badge ${loc.badgeClass}">${isBm ? loc.badge_bm : loc.badge_en}</span>
+              </div>
+
+              <h3 class="loc-card-title">${loc.name}</h3>
+              
+              <div class="loc-meta-details">
+                <p><i class="ph-bold ph-navigation-arrow"></i> ${loc.address}</p>
+                <p><i class="ph-bold ph-clock"></i> ${isBm ? loc.hours_bm : loc.hours_en}</p>
+              </div>
+
+              <p class="loc-card-note">${isBm ? loc.note_bm : loc.note_en}</p>
+
+              <div class="loc-accepted-box">
+                <span class="accepted-lbl">${isBm ? "Bahan Diterima:" : "Accepted Items:"}</span>
+                <div class="accepted-tags-wrap">${itemsList}</div>
+              </div>
+
+              <div class="loc-card-actions">
+                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-open-maps">
+                  <i class="ph-bold ph-map-trifold"></i>
+                  <span>${isBm ? "Buka Google Maps" : "Open Google Maps"}</span>
+                </a>
+                <button type="button" class="btn-copy-addr" onclick="copyLocationAddress('${loc.address.replace(/'/g, "\\'")}')" title="Copy Address">
+                  <i class="ph-bold ph-copy"></i>
+                </button>
+              </div>
+            </article>
+          `;
+          })
+          .join("");
+      }
+
+      // Hook triggered automatically when user toggles EN / BM
+      function onLanguageChange() {
+        applyLocationFilters();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        applyLocationFilters();
+      });
+    </script>
   </body>
 </html>
