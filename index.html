@@ -12,9 +12,8 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
   </head>
   <body class="home-body">
-    <!-- Top Minimal Navigation Bar with Language Switcher -->
-    <nav class="top-navbar home-navbar-minimal">
-      <div style="width: 80px"></div>
+    <!-- Full Top Navigation Bar (Consistent Across All Pages) -->
+    <nav class="top-navbar">
       <div class="nav-logo">
         <i class="ph ph-recycle"></i>
         <div>
@@ -27,14 +26,40 @@
           </p>
         </div>
       </div>
-      <button
-        type="button"
-        id="lang-toggle-btn"
-        class="btn-lang-toggle"
-        onclick="toggleLanguage()"
-      >
-        <span>🇲🇾 BM</span>
-      </button>
+      <div class="nav-links">
+        <a href="index.html" class="active"
+          ><i class="ph ph-house"></i>
+          <span data-en="Home" data-bm="Utama">Home</span></a
+        >
+        <a href="tips.html"
+          ><i class="ph ph-map-pin"></i>
+          <span data-en="Locations" data-bm="Lokasi">Locations</span></a
+        >
+        <a href="learn.html"
+          ><i class="ph ph-book-open"></i>
+          <span data-en="Learn" data-bm="Belajar">Learn</span></a
+        >
+        <a href="quiz.html"
+          ><i class="ph ph-graduation-cap"></i>
+          <span data-en="Quiz" data-bm="Kuiz">Quiz</span></a
+        >
+        <a href="game.html"
+          ><i class="ph ph-game-controller"></i>
+          <span data-en="Game" data-bm="Permainan">Game</span></a
+        >
+        <a href="community.html"
+          ><i class="ph ph-users"></i>
+          <span data-en="Community" data-bm="Komuniti">Community</span></a
+        >
+        <button
+          type="button"
+          id="lang-toggle-btn"
+          class="btn-lang-toggle"
+          onclick="toggleLanguage()"
+        >
+          <span>🇲🇾 BM</span>
+        </button>
+      </div>
     </nav>
 
     <main class="home-main home-redesigned-main">
@@ -66,12 +91,12 @@
                 </h2>
               </div>
               <p
-                data-en="Master the principles of Reduce, Reuse, Recycle, and Recover to build a sustainable, cleaner future for our communities and planet."
-                data-bm="Kuasai prinsip Pengurangan, Guna Semula, Kitar Semula, dan Perolehan Semula demi masa depan komuniti dan bumi yang lebih lestari."
+                data-en="Master the principles of Reduce, Reuse, Recycle, and Recover to build a sustainable, cleaner future for our campus and community."
+                data-bm="Kuasai prinsip Pengurangan, Guna Semula, Kitar Semula, dan Perolehan Semula demi masa depan kampus dan komuniti yang lebih lestari."
               >
                 Master the principles of Reduce, Reuse, Recycle, and Recover to
-                build a sustainable, cleaner future for our communities and
-                planet.
+                build a sustainable, cleaner future for our campus and
+                community.
               </p>
               <a href="learn.html" class="btn-hero-primary">
                 <span data-en="Start Learning" data-bm="Mula Belajar"
@@ -117,6 +142,90 @@
                 >
                 <i class="ph-bold ph-arrow-right"></i>
               </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUICK MALAYSIAN 3R BIN COLOR GUIDE ================= -->
+      <section class="home-bin-guide-card">
+        <div class="bin-guide-header">
+          <div>
+            <span
+              class="bin-guide-tag"
+              data-en="SEPARATION AT SOURCE (ACT 672)"
+              data-bm="PENGASINGAN SISA DI PUNCA (AKTA 672)"
+              >SEPARATION AT SOURCE (ACT 672)</span
+            >
+            <h2
+              data-en="Quick Guide: Malaysian Recycling Bin Colors"
+              data-bm="Panduan Pantas: Kod Warna Tong Kitar Semula Malaysia"
+            >
+              Quick Guide: Malaysian Recycling Bin Colors
+            </h2>
+          </div>
+          <a href="tips.html" class="btn-find-dropoff">
+            <i class="ph-bold ph-map-pin"></i>
+            <span
+              data-en="Find Drop-Off Centres"
+              data-bm="Cari Pusat Kitar Semula"
+              >Find Drop-Off Centres</span
+            >
+          </a>
+        </div>
+
+        <div class="home-bins-grid">
+          <!-- Blue Bin -->
+          <div class="home-bin-box bin-box-blue">
+            <div class="bin-box-icon"><i class="ph-fill ph-trash"></i></div>
+            <div class="bin-box-info">
+              <h3 data-en="BLUE BIN — Paper" data-bm="TONG BIRU — Kertas">
+                BLUE BIN — Paper
+              </h3>
+              <p
+                data-en="Newspapers, magazines, books, cardboard boxes, brochures & rinsed/flattened Tetra Pak cartons."
+                data-bm="Surat khabar, majalah, buku, kotak kadbod, risalah & kotak minuman Tetra Pak yang dibilas dan dileperkan."
+              >
+                Newspapers, magazines, books, cardboard boxes, brochures &
+                rinsed/flattened Tetra Pak cartons.
+              </p>
+            </div>
+          </div>
+
+          <!-- Orange Bin -->
+          <div class="home-bin-box bin-box-orange">
+            <div class="bin-box-icon"><i class="ph-fill ph-trash"></i></div>
+            <div class="bin-box-info">
+              <h3
+                data-en="ORANGE BIN — Plastics & Metals"
+                data-bm="TONG JINGGA — Plastik & Logam"
+              >
+                ORANGE BIN — Plastics & Metals
+              </h3>
+              <p
+                data-en="Clean PET drink bottles, detergent bottles, plastic bags, aluminum drink cans & steel food tins."
+                data-bm="Botol minuman plastik PET bersih, botol sabun, beg plastik, tin aluminium & tin makanan keluli."
+              >
+                Clean PET drink bottles, detergent bottles, plastic bags,
+                aluminum drink cans & steel food tins.
+              </p>
+            </div>
+          </div>
+
+          <!-- Brown Bin -->
+          <div class="home-bin-box bin-box-brown">
+            <div class="bin-box-icon"><i class="ph-fill ph-trash"></i></div>
+            <div class="bin-box-info">
+              <h3 data-en="BROWN BIN — Glass" data-bm="TONG COKLAT — Kaca">
+                BROWN BIN — Glass
+              </h3>
+              <p
+                data-en="Soy sauce bottles, jam jars, beverage glass bottles & perfume bottles (excludes ceramics & bulbs)."
+                data-bm="Botol kicap, botol sos, balang jem & botol minyak wangi kaca (tidak termasuk seramik & mentol)."
+              >
+                Soy sauce bottles, jam jars, beverage glass bottles & perfume
+                bottles (excludes ceramics & bulbs).
+              </p>
             </div>
           </div>
         </div>
@@ -204,10 +313,6 @@
 
         <!-- Quick Links Row -->
         <div class="home-quick-links-bar">
-          <a href="tips.html" class="quick-card card-tips">
-            <i class="ph-fill ph-map-pin"></i>
-            <span data-en="LOCATIONS" data-bm="LOKASI">LOCATIONS</span>
-          </a>
           <a href="learn.html" class="quick-card card-learn">
             <i class="ph-fill ph-book-open"></i>
             <span data-en="LEARN" data-bm="BELAJAR">LEARN</span>
@@ -220,6 +325,10 @@
             <i class="ph-fill ph-graduation-cap"></i>
             <span data-en="QUIZ" data-bm="KUIZ">QUIZ</span>
           </a>
+          <a href="tips.html" class="quick-card card-tips">
+            <i class="ph-fill ph-map-pin"></i>
+            <span data-en="LOCATIONS" data-bm="LOKASI">LOCATIONS</span>
+          </a>
           <a href="community.html" class="quick-card card-community">
             <i class="ph-fill ph-globe"></i>
             <span data-en="COMMUNITY" data-bm="KOMUNITI">COMMUNITY</span>
@@ -228,7 +337,7 @@
       </section>
     </main>
 
-    <!-- Footer >
+    <!-- Footer -->
     <footer>
       <div class="footer-logo">
         <i class="ph ph-recycle"></i> 4R E-Learning Platform
@@ -247,7 +356,7 @@
       >
         Making the world a better place, one step at a time.
       </p>
-    </footer-->
+    </footer>
 
     <!-- Mascot Script -->
     <script src="mascot.js"></script>
