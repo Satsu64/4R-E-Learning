@@ -4114,9 +4114,10 @@ button {
 }
 
 .region-tab.active-region {
-  background: #0f172a;
-  border-color: #0f172a;
-  color: #ffffff;
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
 }
 
 .filter-tools-row {
@@ -6288,4 +6289,195 @@ body.learn-body .journey-guide-section {
   .flow-glossary-bar {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   CLEAN MODERN ELEVATED CARD THEME (MATCHES QUIZ & GAME CARDS)
+   ========================================================================== */
+
+/* 1. HOME PAGE (index.html) CLEAN CARDS */
+.home-banner-left,
+.compact-hero-card,
+.home-bin-guide-card,
+.home-nav-hub-card {
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+}
+
+.home-bin-box {
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+.home-bin-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08) !important;
+}
+
+.bin-box-icon {
+  border: none !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12) !important;
+}
+
+.home-quick-links-bar .quick-card {
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* 2. LOCATIONS PAGE (tips.html) CLEAN CARDS */
+.locator-hero-card,
+.locator-controls-panel,
+.location-card {
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.11) !important;
+}
+
+.results-status-bar {
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+}
+
+.prep-steps-strip {
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+
+.prep-step-pill {
+  border: 1.5px solid #e2e8f0 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+
+.prep-step-pill.prep-cash {
+  border-color: #fde68a !important;
+}
+
+.region-tab {
+  border: 1.5px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+
+.region-tab.active-region {
+  border-color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
+}
+
+.type-chip {
+  border: 1.5px solid #e2e8f0 !important;
+}
+
+.type-chip.active-chip,
+.type-chip.chip-recovery.active-chip {
+  border-color: transparent !important;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25) !important;
+}
+
+.loc-type-badge {
+  border: none !important;
+}
+
+.btn-open-maps {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28) !important;
+}
+
+.btn-copy-addr {
+  border: 1.5px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+
+/* 3. LEARN PAGE (learn.html) CLEAN CARDS & FLOWBOARD */
+.learn-top-card,
+.learn-action-bar,
+.waste-flow-showcase-card {
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.11) !important;
+}
+
+.style-labeled-btn {
+  border: 1.5px solid #e2e8f0 !important;
+}
+
+.style-labeled-btn.active-style {
+  border-color: #10b981 !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.16) !important;
+}
+
+.btn-swcorp-official {
+  border: none !important;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.26) !important;
+}
+
+/* 4R Cards & Expanded Panels */
+.r-compact-card,
+.active-r-panel {
+  border: none !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14) !important;
+}
+
+.r-circle-pill {
+  border: 2px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.15) !important;
+}
+
+.btn-close-panel {
+  border: none !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12) !important;
+}
+
+.panel-overview-banner,
+.mini-infographic-pill,
+.panel-col-swcorp,
+.panel-col-examples,
+.panel-col-sdg {
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07) !important;
+}
+
+/* Swimlane Flowchart & Acronym Glossary Cards */
+.btn-flow-ref,
+.flow-path-btn {
+  border: 1.5px solid #e2e8f0 !important;
+}
+
+.flow-path-btn.active-path,
+.flow-path-btn.btn-track-recycle.active-path,
+.flow-path-btn.btn-track-recovery.active-path {
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16) !important;
+}
+
+.flow-filter-bar,
+.swimlane-flow-wrapper {
+  border: 1.5px solid #e2e8f0 !important;
+}
+
+.anchor-card,
+.flow-swimlane,
+.lane-step-box,
+.inner-box,
+.glossary-item {
+  border: 1.5px solid #e2e8f0 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+}
+
+.eco-park-enclosure {
+  border: 1.5px dashed #10b981 !important;
+}
+
+.integrated-enclosure {
+  border: 1.5px dashed #f59e0b !important;
+}
+
+.bridge-pill {
+  border: 1px solid #cbd5e1 !important;
 }
