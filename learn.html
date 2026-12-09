@@ -403,243 +403,316 @@
       <!-- 4. INTEGRATED SOLID WASTE MANAGEMENT FLOWCHART CARD (WASTE FLOW.jpg) -->
       <section class="waste-flow-showcase-card">
         <!-- INTERACTIVE VISUAL SOLID WASTE FLOWCHART -->
-        <div class="interactive-flow-board">
-          <!-- STAGE 1: WASTE GENERATION (PENJANA SISA) -->
-          <div class="flow-stage-col stage-source">
-            <div class="flow-node node-source">
-              <div class="node-icon bg-slate">
+        <!-- Interactive Filter / Highlighter Pills -->
+        <div class="flow-filter-bar">
+          <span
+            class="flow-filter-lbl"
+            data-en="Highlight Pathway:"
+            data-bm="Serlahkan Laluan:"
+            >Highlight Pathway:</span
+          >
+          <button
+            type="button"
+            class="flow-path-btn active-path"
+            onclick="highlightFlowTrack('all', this)"
+          >
+            <i class="ph-bold ph-arrows-merge"></i>
+            <span data-en="Show Full System" data-bm="Semua Laluan"
+              >Show Full System</span
+            >
+          </button>
+          <button
+            type="button"
+            class="flow-path-btn btn-track-recycle"
+            onclick="highlightFlowTrack('recycle', this)"
+          >
+            <i class="ph-bold ph-recycle"></i>
+            <span
+              data-en="Track 1: Sorted Recyclables (Blue)"
+              data-bm="Laluan 1: Sisa Kitar Semula (Biru)"
+              >Track 1: Sorted Recyclables (Blue)</span
+            >
+          </button>
+          <button
+            type="button"
+            class="flow-path-btn btn-track-recovery"
+            onclick="highlightFlowTrack('recovery', this)"
+          >
+            <i class="ph-bold ph-lightning"></i>
+            <span
+              data-en="Track 2: Mixed Waste & Recovery (Orange)"
+              data-bm="Laluan 2: Sisa Bercampur & Recovery (Jingga)"
+              >Track 2: Mixed Waste & Recovery (Orange)</span
+            >
+          </button>
+        </div>
+
+        <!-- 2-TRACK SWIMLANE FLOWBOARD -->
+        <div
+          class="swimlane-flow-wrapper"
+          id="swimlane-flow-wrapper"
+          data-highlight="all"
+        >
+          <!-- LEFT ANCHOR: WASTE GENERATORS -->
+          <div class="flow-anchor-col">
+            <div class="anchor-card anchor-generator">
+              <div class="anchor-icon bg-slate">
                 <i class="ph-fill ph-buildings"></i>
               </div>
-              <strong data-en="1. Waste Generators" data-bm="1. Penjana Sisa"
-                >1. Waste Generators</strong
+              <strong data-en="WASTE GENERATORS" data-bm="PENJANA SISA"
+                >WASTE GENERATORS</strong
               >
               <span
                 data-en="Households, Commercial, Industry & Institutions"
                 data-bm="Isi Rumah, Komersial, Industri & Institusi"
                 >Households, Commercial, Industry & Institutions</span
               >
-            </div>
-
-            <div class="flow-split-arrows">
-              <span class="split-pill pill-blue"
-                ><i class="ph-bold ph-arrow-bend-up-right"></i>
-                <span data-en="Sorted at Source" data-bm="Diasing di Punca"
-                  >Sorted at Source</span
-                ></span
-              >
-              <span class="split-pill pill-dark"
-                ><i class="ph-bold ph-arrow-bend-down-right"></i>
-                <span data-en="Mixed Waste" data-bm="Sisa Bercampur"
-                  >Mixed Waste</span
-                ></span
-              >
-            </div>
-
-            <div class="flow-node node-import">
-              <div class="node-icon bg-red">
-                <i class="ph-fill ph-boat"></i>
-              </div>
-              <strong
-                data-en="Controlled Import Waste"
-                data-bm="Sisa Import Terkawal"
-                >Controlled Import Waste</strong
-              >
-              <span
-                data-en="Regulated industrial feedstock"
-                data-bm="Bahan mentah industri berlesen"
-                >Regulated industrial feedstock</span
-              >
-            </div>
-          </div>
-
-          <div class="flow-connector-col">
-            <i class="ph-bold ph-arrow-right"></i>
-          </div>
-
-          <!-- STAGE 2: COLLECTION & TRANSFER -->
-          <div class="flow-stage-col stage-collection">
-            <!-- Top Path: Recycling Centers -->
-            <div class="flow-node node-recycle-hub">
-              <div class="node-icon bg-blue">
-                <i class="ph-fill ph-recycle"></i>
-              </div>
-              <strong data-en="Recycling Centres" data-bm="Pusat Kitar Semula"
-                >Recycling Centres</strong
-              >
-              <div class="sub-node-pills">
-                <span data-en="Collection Centres" data-bm="Pusat Pengumpulan"
-                  >Collection Centres</span
-                >
-                <span data-en="Buy-Back DTRC" data-bm="Pusat Pembelian"
-                  >Buy-Back DTRC</span
-                >
-              </div>
-            </div>
-
-            <!-- Bottom Path: Transfer Station -->
-            <div class="flow-node node-transfer">
-              <div class="node-icon bg-gray">
-                <i class="ph-fill ph-truck"></i>
-              </div>
-              <strong data-en="Transfer Station" data-bm="Stesen Pemindahan"
-                >Transfer Station</strong
-              >
-              <span
-                data-en="Compaction & bulk haulage"
-                data-bm="Pemadatan & pengangkutan pukal"
-                >Compaction & bulk haulage</span
-              >
-            </div>
-          </div>
-
-          <div class="flow-connector-col">
-            <i class="ph-bold ph-arrow-right"></i>
-          </div>
-
-          <!-- STAGE 3: DUAL PROCESSING ZONES (WASTE ECO PARK vs INTEGRATED FACILITY) -->
-          <div class="flow-stage-col stage-zones">
-            <!-- ZONE A: WASTE ECO PARK -->
-            <div class="flow-zone-box zone-ecopark">
-              <div class="zone-header">
-                <i class="ph-fill ph-factory"></i>
+              <div class="anchor-split-badges">
                 <span
-                  data-en="WASTE ECO PARK (RECYCLING)"
-                  data-bm="WASTE ECO PARK (KITAR SEMULA)"
-                  >WASTE ECO PARK (RECYCLING)</span
+                  class="badge-blue-path"
+                  data-en="▲ Sorted Recyclables"
+                  data-bm="▲ Sisa Kitar Semula"
+                  >▲ Sorted Recyclables</span
                 >
-              </div>
-              <div class="zone-nodes-row">
-                <div class="mini-z-node">
-                  <i class="ph-bold ph-funnel text-amber"></i>
-                  <strong>MRF</strong>
-                  <small data-en="Material Recovery" data-bm="Asingan Bahan"
-                    >Material Recovery</small
-                  >
-                </div>
-                <i class="ph-bold ph-arrow-right z-arrow"></i>
-                <div class="mini-z-node">
-                  <i class="ph-bold ph-gear text-green"></i>
-                  <strong
-                    data-en="Recycling Plant"
-                    data-bm="Kilang Kitar Semula"
-                    >Recycling Plant</strong
-                  >
-                  <small data-en="Raw Pelletizing" data-bm="Pemprosesan Semula"
-                    >Raw Pelletizing</small
-                  >
-                </div>
-                <i class="ph-bold ph-arrow-right z-arrow"></i>
-                <div class="mini-z-node">
-                  <i class="ph-bold ph-package text-teal"></i>
-                  <strong
-                    data-en="Manufacturers"
-                    data-bm="Pengilang / Pengeluar"
-                    >Manufacturers</strong
-                  >
-                  <small data-en="New Eco-Products" data-bm="Produk Baharu"
-                    >New Eco-Products</small
-                  >
-                </div>
+                <span
+                  class="badge-amber-path"
+                  data-en="▼ Mixed Residual Waste"
+                  data-bm="▼ Sisa Bercampur"
+                  >▼ Mixed Residual Waste</span
+                >
               </div>
             </div>
+          </div>
 
-            <!-- ZONE B: INTEGRATED SOLID WASTE FACILITY -->
-            <div class="flow-zone-box zone-integrated">
-              <div class="zone-header">
-                <i class="ph-fill ph-lightning"></i>
-                <span
-                  data-en="INTEGRATED RECOVERY & TREATMENT FACILITY"
-                  data-bm="KEMUDAHAN PENGURUSAN SISA PEPEJAL BERSEPADU"
-                  >INTEGRATED RECOVERY & TREATMENT FACILITY</span
+          <!-- CENTER: TWO PARALLEL HORIZONTAL TRACKS -->
+          <div class="flow-tracks-stack">
+            <!-- TRACK 1 (TOP): CLEAN RECYCLING LOOP -->
+            <div class="flow-swimlane lane-recycle" id="lane-recycle">
+              <div class="lane-header-strip strip-blue">
+                <span class="lane-num">TRACK 1</span>
+                <strong
+                  data-en="SORTED RECYCLABLES PATHWAY (3R CIRCULAR LOOP)"
+                  data-bm="LALUAN SISA KITAR SEMULA TERASING (KITARAN 3R)"
+                  >SORTED RECYCLABLES PATHWAY (3R CIRCULAR LOOP)</strong
                 >
               </div>
-              <div class="zone-nodes-row">
-                <div class="mini-z-node">
-                  <i class="ph-bold ph-funnel text-amber"></i>
-                  <strong>MRF</strong>
-                  <small data-en="Secondary Sort" data-bm="Asingan Sekunder"
-                    >Secondary Sort</small
-                  >
-                </div>
-                <i class="ph-bold ph-arrow-right z-arrow"></i>
-                <div class="recovery-cluster-box">
+
+              <div class="lane-steps-row">
+                <!-- Step 1A: Recycling Centres -->
+                <div class="lane-step-box">
                   <span
-                    data-en="🔥 Thermal Treatment (WtE)"
-                    data-bm="🔥 Loji Pengolahan Haba"
-                    >🔥 Thermal Treatment (WtE)</span
+                    class="step-tag tag-blue"
+                    data-en="Collection"
+                    data-bm="Pengumpulan"
+                    >Collection</span
                   >
-                  <span
-                    data-en="⚡ RDF / SRF Fuel Pellets"
-                    data-bm="⚡ Bahan Api RDF / SRF"
-                    >⚡ RDF / SRF Fuel Pellets</span
-                  >
-                  <span
-                    data-en="🌱 Composting & Biogas"
-                    data-bm="🌱 Pengkomposan & Biogas"
-                    >🌱 Composting & Biogas</span
-                  >
-                </div>
-                <i class="ph-bold ph-arrow-right z-arrow"></i>
-                <div class="mini-z-node node-landfill">
-                  <i class="ph-bold ph-shield-check text-slate"></i>
                   <strong
-                    data-en="Sanitary Landfill"
-                    data-bm="Tapak Pelupusan Sanitari"
-                    >Sanitary Landfill</strong
+                    data-en="Recycling Centres"
+                    data-bm="Pusat Kitar Semula"
+                    >Recycling Centres</strong
                   >
                   <small
-                    data-en="Final Inert Ash Only"
-                    data-bm="Abu Lengai Sahaja"
-                    >Final Inert Ash Only</small
+                    data-en="Collection & Buy-Back DTRC"
+                    data-bm="Pusat Pengumpulan & Pembelian"
+                    >Collection & Buy-Back DTRC</small
                   >
+                </div>
+
+                <i class="ph-bold ph-arrow-right lane-arrow arrow-blue"></i>
+
+                <!-- Step 1B: Waste Eco Park Container -->
+                <div class="eco-park-enclosure">
+                  <div class="enclosure-title">
+                    <i class="ph-fill ph-factory"></i>
+                    <span data-en="WASTE ECO PARK" data-bm="WASTE ECO PARK"
+                      >WASTE ECO PARK</span
+                    >
+                  </div>
+                  <div class="enclosure-inner-steps">
+                    <div class="inner-box">
+                      <strong>MRF</strong>
+                      <small data-en="Material Sorting" data-bm="Asingan Bahan"
+                        >Material Sorting</small
+                      >
+                    </div>
+                    <i class="ph-bold ph-arrow-right inner-arrow"></i>
+                    <div class="inner-box box-green-tint">
+                      <strong
+                        data-en="Recycling Plant"
+                        data-bm="Kilang Kitar Semula"
+                        >Recycling Plant</strong
+                      >
+                      <small
+                        data-en="+ Controlled Import Feedstock"
+                        data-bm="+ Sisa Import Terkawal"
+                        >+ Controlled Import Feedstock</small
+                      >
+                    </div>
+                    <i class="ph-bold ph-arrow-right inner-arrow"></i>
+                    <div class="inner-box">
+                      <strong
+                        data-en="Manufacturers"
+                        data-bm="Pengilang / Pengeluar"
+                        >Manufacturers</strong
+                      >
+                      <small data-en="New Eco-Products" data-bm="Produk Baharu"
+                        >New Eco-Products</small
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VERTICAL BRIDGE INDICATOR (Salvaged Recyclables & Rejects) -->
+            <div class="tracks-bridge-bar">
+              <div class="bridge-pill bridge-up">
+                <i class="ph-bold ph-arrow-up"></i>
+                <span
+                  data-en="Salvaged recyclables from Mixed MRF move UP to Recycling Plant"
+                  data-bm="Bahan kitar semula yang diselamatkan dari MRF naik ke Kilang Kitar Semula"
+                  >Salvaged recyclables from Mixed MRF move UP to Recycling
+                  Plant</span
+                >
+              </div>
+              <div class="bridge-pill bridge-down">
+                <i class="ph-bold ph-arrow-down"></i>
+                <span
+                  data-en="Unusable factory rejects move DOWN to Treatment & Sanitary Landfill"
+                  data-bm="Sisa rejek kilang turun ke Kemudahan Rawatan & Tapak Pelupusan Sanitari"
+                  >Unusable factory rejects move DOWN to Treatment & Sanitary
+                  Landfill</span
+                >
+              </div>
+            </div>
+
+            <!-- TRACK 2 (BOTTOM): MIXED WASTE & RECOVERY -->
+            <div class="flow-swimlane lane-recovery" id="lane-recovery">
+              <div class="lane-header-strip strip-amber">
+                <span class="lane-num">TRACK 2</span>
+                <strong
+                  data-en="MIXED WASTE & ENERGY RECOVERY PATHWAY (4TH R)"
+                  data-bm="LALUAN SISA BERCAMPUR & PEROLEHAN TENAGA (R KE-4)"
+                  >MIXED WASTE & ENERGY RECOVERY PATHWAY (4TH R)</strong
+                >
+              </div>
+
+              <div class="lane-steps-row">
+                <!-- Step 2A: Transfer Station -->
+                <div class="lane-step-box">
+                  <span
+                    class="step-tag tag-gray"
+                    data-en="Haulage"
+                    data-bm="Pengangkutan"
+                    >Haulage</span
+                  >
+                  <strong data-en="Transfer Station" data-bm="Stesen Pemindahan"
+                    >Transfer Station</strong
+                  >
+                  <small
+                    data-en="Waste compaction & bulk transport"
+                    data-bm="Pemadatan & pengangkutan pukal"
+                    >Waste compaction & bulk transport</small
+                  >
+                </div>
+
+                <i class="ph-bold ph-arrow-right lane-arrow arrow-amber"></i>
+
+                <!-- Step 2B: Integrated Facility Container -->
+                <div class="integrated-enclosure">
+                  <div class="enclosure-title">
+                    <i class="ph-fill ph-lightning"></i>
+                    <span
+                      data-en="INTEGRATED SOLID WASTE FACILITY"
+                      data-bm="KEMUDAHAN PENGURUSAN SISA PEPEJAL BERSEPADU"
+                      >INTEGRATED SOLID WASTE FACILITY</span
+                    >
+                  </div>
+                  <div class="enclosure-inner-steps">
+                    <div class="inner-box">
+                      <strong>MRF</strong>
+                      <small data-en="Secondary Sort" data-bm="Asingan Sekunder"
+                        >Secondary Sort</small
+                      >
+                    </div>
+                    <i class="ph-bold ph-arrow-right inner-arrow"></i>
+                    <div class="inner-box box-recovery-cluster">
+                      <strong
+                        data-en="4th R: Recovery Plants"
+                        data-bm="R Ke-4: Loji Perolehan"
+                        >4th R: Recovery Plants</strong
+                      >
+                      <small
+                        data-en="🔥 Thermal WtE • ⚡ RDF • 🌱 Biogas/Compost"
+                        data-bm="🔥 Loji Haba • ⚡ RDF • 🌱 Biogas/Kompos"
+                        >🔥 Thermal WtE • ⚡ RDF • 🌱 Biogas/Compost</small
+                      >
+                    </div>
+                    <i class="ph-bold ph-arrow-right inner-arrow"></i>
+                    <div class="inner-box box-landfill-tint">
+                      <strong
+                        data-en="Sanitary Landfill"
+                        data-bm="Tapak Pelupusan Sanitari"
+                        >Sanitary Landfill</strong
+                      >
+                      <small
+                        data-en="Final Inert Ash Only"
+                        data-bm="Abu Lengai Sahaja"
+                        >Final Inert Ash Only</small
+                      >
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="flow-connector-col">
-            <i class="ph-bold ph-arrow-right"></i>
-          </div>
-
-          <!-- STAGE 4: CIRCULAR OUTPUTS TO CONSUMERS -->
-          <div class="flow-stage-col stage-outputs">
-            <div class="flow-node node-consumer">
-              <div class="node-icon bg-green">
+          <!-- RIGHT ANCHOR: CONSUMERS -->
+          <div class="flow-anchor-col">
+            <div class="anchor-card anchor-consumer">
+              <div class="anchor-icon bg-green">
                 <i class="ph-fill ph-users-three"></i>
               </div>
-              <strong
-                data-en="4. Consumers (Circular Loop)"
-                data-bm="4. Pengguna (Kitaran Semula)"
-                >4. Consumers (Circular Loop)</strong
-              >
+              <strong data-en="CONSUMERS" data-bm="PENGGUNA">CONSUMERS</strong>
               <span
-                data-en="Receives recycled goods & clean utility power"
-                data-bm="Menerima produk kitar semula & tenaga bersih"
-                >Receives recycled goods & clean utility power</span
+                data-en="Receives outputs from both tracks:"
+                data-bm="Menerima hasil daripada kedua-dua laluan:"
+                >Receives outputs from both tracks:</span
               >
-            </div>
-
-            <div class="output-rewards-box">
-              <div class="reward-tag">
-                <i class="ph-fill ph-lightning"></i>
-                <span data-en="Clean Electricity" data-bm="Tenaga Elektrik"
-                  >Clean Electricity</span
+              <div class="consumer-outputs-list">
+                <span
+                  class="out-pill"
+                  data-en="📦 Recycled Products"
+                  data-bm="📦 Produk Kitar Semula"
+                  >📦 Recycled Products</span
                 >
-              </div>
-              <div class="reward-tag">
-                <i class="ph-fill ph-plant"></i>
-                <span data-en="Organic Fertilizer" data-bm="Baja Kompos"
-                  >Organic Fertilizer</span
+                <span
+                  class="out-pill"
+                  data-en="⚡ Clean Electricity"
+                  data-bm="⚡ Tenaga Elektrik"
+                  >⚡ Clean Electricity</span
                 >
-              </div>
-              <div class="reward-tag">
-                <i class="ph-fill ph-cube"></i>
-                <span data-en="Secondary Materials" data-bm="Bahan Sekunder"
-                  >Secondary Materials</span
+                <span
+                  class="out-pill"
+                  data-en="🌱 Compost Fertilizer"
+                  data-bm="🌱 Baja Kompos"
+                  >🌱 Compost Fertilizer</span
                 >
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- CIRCULAR RETURN LOOP FOOTER -->
+        <div class="circular-loop-return-bar">
+          <i class="ph-bold ph-arrows-clockwise"></i>
+          <span
+            data-en="CIRCULAR ECONOMY LOOP: Consumers use these products & energy, eventually becoming Waste Generators again—restarting the cycle!"
+            data-bm="KITARAN EKONOMI BERKELANJUTAN: Pengguna menggunakan produk & tenaga ini, dan akhirnya menjadi Penjana Sisa semula—melengkapkan kitaran!"
+          >
+            CIRCULAR ECONOMY LOOP: Consumers use these products & energy,
+            eventually becoming Waste Generators again—restarting the cycle!
+          </span>
         </div>
       </section>
     </main>
@@ -1387,6 +1460,18 @@
         const defaultMediaTab = document.querySelector(".media-tab-btn");
         if (defaultMediaTab) switchMediaTab("reduce", defaultMediaTab);
       });
+
+      function highlightFlowTrack(track, btnEl) {
+        document
+          .querySelectorAll(".flow-path-btn")
+          .forEach((b) => b.classList.remove("active-path"));
+        if (btnEl) btnEl.classList.add("active-path");
+
+        const wrapper = document.getElementById("swimlane-flow-wrapper");
+        if (wrapper) {
+          wrapper.setAttribute("data-highlight", track);
+        }
+      }
     </script>
   </body>
 </html>
